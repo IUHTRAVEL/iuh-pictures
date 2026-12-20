@@ -1,0 +1,27 @@
+name: Unzip mobile
+"on":
+  push:
+    paths:
+      - '.github/workflows/unzip-mobile.yml'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace files from zip
+        run: |
+          set -e
+          unzip -l iuh-pictures-mobile.zip
+          rm -rf /tmp/unzipped
+          mkdir -p /tmp/unzipped
+          unzip -o iuh-pictures-mobile.zip -d /tmp/unzipped
+          cp -a /tmp/unzipped/iuh-pictures/. .
+          rm -f iuh-pictures-mobile.zip .github/workflows/unzip-mobile.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Mobile compact interface"
+          git push
