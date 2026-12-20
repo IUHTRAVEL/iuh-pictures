@@ -230,3 +230,16 @@ body.locked .site-header,body.locked main,body.locked footer{display:none}
   .footer-links a{font-size:13px}.copyright{font-size:12px}
   .install-help{font-size:13px;padding:10px 12px}
 }
+
+/* Mobile aur chhota v2 */
+@media (max-width:640px){
+  body{font-size:13px;line-height:1.45}
+  h1,.hero h1{font-size:27px!important;line-height:1.15}
+  h2{font-size:20px!important} h3{font-size:16px!important}
+  .hero{padding:14px 12px!important}
+  .hero img,.hero-owner,.owner-photo{max-width:180px!important;max-height:220px;object-fit:cover}
+  section,.section,.panel,.card{padding:12px!important;border-radius:14px}
+  button,.btn,a.btn{padding:8px 12px!important;font-size:13px!important;border-radius:10px}
+  input,select,textarea{font-size:13px;padding:8px 10px}
+  .site-header{padding:6px 10px}.brand img{width:28px;height:28px}.wordmark{font-size:17px}
+}

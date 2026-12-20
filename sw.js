@@ -1,4 +1,4 @@
-const CACHE = 'iuh-pictures-v8';
+const CACHE = 'iuh-pictures-v9';
 const SHELL = ['./', 'index.html', 'styles.css?v=8', 'app.js?v=5', 'manifest.webmanifest',
   'logo.svg', 'hero-owner.webp', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.png'];
 self.addEventListener('install', (e) => {
