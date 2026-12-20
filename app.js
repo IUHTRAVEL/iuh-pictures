@@ -104,10 +104,6 @@ function unlockApp() {
   $('lockScreen').hidden = true;
   $('lockPassword').value = '';
   $('lockConfirm').value = '';
-  var sessionOpen = false;
-  try { sessionOpen = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) {}
-  if (getLock() && sessionOpen) unlockApp();
-  else showLock();
 }
 function lockApp() {
   try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
@@ -429,14 +425,53 @@ function init() {
   if (getLock() && sessionOpen) unlockApp();
   else showLock();
 
-  var deferred = null;
+  /* Install App: blinking button, PWA prompt ya Roman Urdu instruction */
+  var deferredInstall = null;
+  var installBtn = $('installBtn');
+  var installHelp = $('installHelp');
+  function isInstalledApp() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+  }
+  function updateInstallButton() {
+    installBtn.hidden = isInstalledApp();
+    if (isInstalledApp()) installHelp.hidden = true;
+  }
+  function showInstallHelp() {
+    installHelp.textContent = 'App install karne ke liye browser ke menu (⋮) mein ja kar “Install app” ya “Add to Home Screen” par tap karein. iPhone par Share button se “Add to Home Screen” select karein.';
+    installHelp.hidden = false;
+    installHelp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  updateInstallButton();
+  if (window.matchMedia) {
+    var standaloneQuery = window.matchMedia('(display-mode: standalone)');
+    if (standaloneQuery.addEventListener) standaloneQuery.addEventListener('change', updateInstallButton);
+  }
   window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault(); deferred = e; $('installBtn').hidden = false;
+    e.preventDefault();
+    deferredInstall = e;
+    updateInstallButton();
   });
-  $('installBtn').addEventListener('click', function () {
-    if (!deferred) return;
-    deferred.prompt();
-    deferred.userChoice.then(function () { deferred = null; $('installBtn').hidden = true; });
+  window.addEventListener('appinstalled', function () {
+    deferredInstall = null;
+    installBtn.hidden = true;
+    installHelp.hidden = true;
+  });
+  installBtn.addEventListener('click', function () {
+    if (isInstalledApp()) { updateInstallButton(); return; }
+    if (!deferredInstall) { showInstallHelp(); return; }
+    var promptEvent = deferredInstall;
+    deferredInstall = null;
+    promptEvent.prompt();
+    promptEvent.userChoice.then(function (choice) {
+      if (choice && choice.outcome === 'accepted') {
+        installBtn.hidden = true;
+        installHelp.hidden = true;
+      } else {
+        updateInstallButton();
+        showInstallHelp();
+      }
+    }).catch(showInstallHelp);
   });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 }

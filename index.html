@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"IUH Pictures","applicationCategory":"PhotographyApplication","operatingSystem":"Any","description":"Private photo gallery by IUH Studio. Pictures stay on your own device.","author":{"@type":"Person","name":"Islam Ul Haq"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
@@ -62,7 +62,7 @@
     <a href="#gallery-panel">Gallery</a>
     <a href="#owner">Owner</a>
     <button id="lockBtn" class="btn btn-gold btn-small" type="button">Lock</button>
-    <button id="installBtn" class="btn btn-gold btn-small" type="button" hidden>Install App</button>
+    <button id="installBtn" class="btn btn-gold btn-small install-blink" type="button">Install App</button>
   </nav>
 </header>
 
@@ -77,6 +77,7 @@
         <li>Password lock</li>
         <li>Search &amp; download anytime</li>
       </ul>
+      <p id="installHelp" class="install-help" role="status" aria-live="polite" hidden></p>
     </div>
     <figure class="hero-owner-card">
       <img src="hero-owner.webp" alt="Islam Ul Haq pointing down towards the IUH Pictures gallery below" width="1072" height="1574" decoding="async">
@@ -168,6 +169,6 @@
   <p id="lightboxName"></p>
 </div>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
