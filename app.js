@@ -243,6 +243,14 @@ function renderStorage() {
   } else fallback();
 }
 
+function deletePicture(p) {
+  if (!confirm('Ye picture delete kar dein?\n' + p.name + '\nSection: ' + sectionName(sectionOf(p)))) return;
+  deleteRecord(p.id).then(function () {
+    pictures = pictures.filter(function (x) { return x.id !== p.id; });
+    renderMeta(); renderSections(); setStatus('Picture delete ho gayi.');
+  }).catch(function () { setStatus('Delete nahi ho saka. Dobara try karein.'); });
+}
+
 function pictureCard(p) {
   var url = URL.createObjectURL(p.blob);
   objectUrls.push(url);
@@ -250,6 +258,14 @@ function pictureCard(p) {
   var img = document.createElement('img');
   img.className = 'thumb'; img.src = url; img.alt = p.name; img.loading = 'lazy';
   img.addEventListener('click', function () { showLightbox(p, url); });
+  var cross = document.createElement('button');
+  cross.type = 'button'; cross.className = 'card-cross'; cross.textContent = '×';
+  cross.title = 'Delete this picture';
+  cross.setAttribute('aria-label', 'Delete picture: ' + p.name);
+  cross.addEventListener('click', function (e) {
+    e.stopPropagation();
+    deletePicture(p);
+  });
   var body = document.createElement('div'); body.className = 'card-body';
   var name = document.createElement('p'); name.className = 'card-name'; name.textContent = p.name;
   var meta = document.createElement('p'); meta.className = 'card-meta';
@@ -261,16 +277,10 @@ function pictureCard(p) {
     document.body.appendChild(a); a.click(); a.remove();
   });
   var del = document.createElement('button'); del.type = 'button'; del.className = 'del'; del.textContent = 'Delete';
-  del.addEventListener('click', function () {
-    if (!confirm('Delete this picture from ' + sectionName(sectionOf(p)) + '?\n' + p.name)) return;
-    deleteRecord(p.id).then(function () {
-      pictures = pictures.filter(function (x) { return x.id !== p.id; });
-      renderMeta(); renderSections(); setStatus('Picture deleted.');
-    }).catch(function () { setStatus('Delete nahi ho saka. Dobara try karein.'); });
-  });
+  del.addEventListener('click', function () { deletePicture(p); });
   actions.appendChild(dl); actions.appendChild(del);
   body.appendChild(name); body.appendChild(meta); body.appendChild(actions);
-  card.appendChild(img); card.appendChild(body);
+  card.appendChild(img); card.appendChild(cross); card.appendChild(body);
   return card;
 }
 
