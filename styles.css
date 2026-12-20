@@ -167,3 +167,66 @@ body.locked .site-header,body.locked main,body.locked footer{display:none}
 @media (prefers-reduced-motion:reduce){
   .install-blink{animation:none}
 }
+
+/* ===== Mobile app compact (2026-12-20 user order) ===== */
+@media (max-width:640px){
+  html{-webkit-text-size-adjust:100%}
+  body{font-size:14.5px;line-height:1.5}
+  .site-header{padding:8px 12px;gap:8px}
+  .brand{gap:8px}.brand img{width:34px;height:34px}
+  .wordmark{font-size:20px}.byline{width:92px;height:12px}
+  .byline span{font-size:8.5px;letter-spacing:2.4px}
+  .main-nav{gap:8px}.main-nav a{display:none}
+  .btn{padding:10px 16px;font-size:14px;border-radius:11px}
+  .btn-small{padding:8px 12px;font-size:12.5px}
+  main{padding:0 12px 22px}
+  .hero{padding:20px 2px 16px;gap:16px}
+  .eyebrow{font-size:10px;letter-spacing:2.6px}
+  .hero h1{font-size:34px;line-height:1.08;margin:6px 0 8px}
+  .hero-sub{font-size:14px}
+  .hero-points{gap:6px;margin-top:12px}
+  .hero-points li{padding:4px 10px;font-size:12px}
+  .hero-owner-card{width:min(62vw,240px);padding:7px;border-radius:18px}
+  .hero-owner-card img{border-radius:13px}
+  .hero-owner-card figcaption{font-size:18px;padding:8px 4px 3px}
+  .hero-owner-card figcaption span{font-size:9px;letter-spacing:2px}
+  .panel{padding:16px 13px;margin:12px 0;border-radius:16px}
+  .panel h2{font-size:24px}
+  .panel-note,.sections-hint{font-size:13px;margin-bottom:11px}
+  .search-row input{padding:11px 13px;font-size:14px;border-radius:11px}
+  .storage{margin:11px 0}.storage p{font-size:12px}
+  .gallery-card{padding:13px 12px;gap:11px;border-radius:14px}
+  .gallery-icon{width:44px;height:44px;flex-basis:44px;border-radius:12px}
+  .gallery-card-text strong{font-size:16px}
+  .gallery-card-text small{font-size:12px}
+  .chevron{font-size:22px}
+  .section{border-radius:14px;margin-bottom:10px}
+  .section-toggle{padding:12px;gap:11px}
+  .section-icon{width:40px;height:40px;flex-basis:40px;border-radius:11px}
+  .section-text strong{font-size:15px}
+  .section-text small{font-size:12px}
+  .section .chevron{font-size:20px}
+  .section-body{padding:2px 10px 12px}
+  .section-tools .btn{padding:9px 14px;font-size:13px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .card{border-radius:12px}
+  .card-cross{width:32px;height:32px;font-size:21px;top:6px;right:6px}
+  .card-body{padding:8px 9px 10px}
+  .card-name{font-size:12.5px}.card-meta{font-size:11px}
+  .card-actions{gap:6px;margin-top:7px}
+  .card-actions button{padding:7px 4px;font-size:12px;border-radius:8px}
+  .status{font-size:13px}
+  .lock-screen{padding:14px 12px}
+  .lock-card{padding:22px 17px;border-radius:18px}
+  .lock-card img{width:64px;height:64px}
+  .lock-card h1{font-size:29px}
+  .lock-note{font-size:13.5px;margin-bottom:13px}
+  .lock-card input,.settings-panel input{padding:11px 12px;font-size:14px}
+  .settings-panel{padding:13px}
+  .settings-panel h3{font-size:21px}
+  footer{padding:24px 12px 30px}
+  .footer-brand{font-size:21px}
+  .footer-links{gap:6px 14px;margin:12px 0 8px}
+  .footer-links a{font-size:13px}.copyright{font-size:12px}
+  .install-help{font-size:13px;padding:10px 12px}
+}
