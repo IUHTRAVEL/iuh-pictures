@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0a0a0c"/>
+  <rect x="14" y="14" width="484" height="484" rx="102" fill="none" stroke="#d8b77a" stroke-width="6"/>
+  <rect x="118" y="128" width="276" height="220" rx="26" fill="none" stroke="#f5efe5" stroke-width="20"/>
+  <circle cx="188" cy="198" r="26" fill="#d8b77a"/>
+  <path d="M138 330 L238 238 L306 298 L352 258 L382 330 Z" fill="#d8b77a"/>
+  <text x="256" y="440" text-anchor="middle" font-family="Georgia, serif" font-size="72" font-weight="bold" fill="#f5efe5">IUH</text>
+</svg>

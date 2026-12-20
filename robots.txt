@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://iuhtravel.github.io/iuh-pictures/sitemap.xml

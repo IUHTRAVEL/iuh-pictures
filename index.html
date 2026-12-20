@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IUH Pictures – Private Photo Gallery by IUH Studio</title>
+<meta name="description" content="IUH Pictures is a private photo gallery by IUH Studio. Import your pictures, keep them safely on your own device, search, preview and download them anytime. No upload, password lock on your device.">
+<meta name="keywords" content="IUH Pictures, private photo gallery, photo gallery app, my pictures, picture gallery, IUH Studio">
+<meta name="author" content="Islam Ul Haq, IUH Studio">
+<meta name="theme-color" content="#050507">
+<link rel="canonical" href="https://iuhtravel.github.io/iuh-pictures/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IUH Pictures – Private Photo Gallery by IUH Studio">
+<meta property="og:description" content="Your pictures, private on your own device. Import, search, preview and download.">
+<meta property="og:url" content="https://iuhtravel.github.io/iuh-pictures/">
+<meta property="og:image" content="https://iuhtravel.github.io/iuh-pictures/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IUH Pictures">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=3">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"IUH Pictures","applicationCategory":"PhotographyApplication","operatingSystem":"Any","description":"Private photo gallery by IUH Studio. Pictures stay on your own device.","author":{"@type":"Person","name":"Islam Ul Haq"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body class="locked">
+<section id="lockScreen" class="lock-screen" aria-labelledby="lockHeading">
+  <div class="lock-card">
+    <img src="logo.svg" alt="IUH Pictures logo" width="72" height="72">
+    <p class="eyebrow">IUH Pictures</p>
+    <h1 id="lockHeading">Set your password</h1>
+    <p id="lockNote" class="lock-note">Pehli dafa apna password set karein. Ye password isi device par gallery lock karta hai, aur aapki pictures bhi isi device mein rehti hain.</p>
+    <form id="lockForm" autocomplete="off">
+      <label for="lockPassword">Password</label>
+      <input id="lockPassword" type="password" autocomplete="current-password" required minlength="4" placeholder="Password likhein">
+      <div id="confirmRow">
+        <label for="lockConfirm">Confirm password</label>
+        <input id="lockConfirm" type="password" autocomplete="new-password" minlength="4" placeholder="Password dobara likhein">
+      </div>
+      <p id="lockError" class="lock-error" role="alert" aria-live="polite"></p>
+      <button id="lockSubmit" class="btn btn-gold lock-submit" type="submit">Set Password &amp; Open Gallery</button>
+    </form>
+    <p class="lock-warn">Password yaad rakhein — bhool jayen to reset nahi hoga.</p>
+  </div>
+</section>
+<header class="site-header">
+  <a class="brand" href="#" aria-label="IUH Pictures home">
+    <img src="logo.svg" alt="IUH Pictures logo" width="46" height="46">
+    <span class="brand-text">
+      <span class="wordmark">IUH <em>Pictures</em></span>
+      <span class="byline"><span>by IUH Studio</span></span>
+    </span>
+  </a>
+  <nav class="main-nav" aria-label="Main">
+    <a href="#gallery-panel">Gallery</a>
+    <a href="#owner">Owner</a>
+    <button id="lockBtn" class="btn btn-gold btn-small" type="button">Lock</button>
+    <button id="installBtn" class="btn btn-gold btn-small" type="button" hidden>Install App</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Private Photo Gallery</p>
+    <h1>Your pictures.<br><span class="gold-text">Only yours.</span></h1>
+    <p class="hero-sub">Import your pictures and keep them in one private gallery on your own device. Nothing is uploaded to any server, and every user sees only their own pictures.</p>
+    <ul class="hero-points">
+      <li>Private on this device</li>
+      <li>Password lock</li>
+      <li>Search &amp; download anytime</li>
+    </ul>
+  </section>
+
+  <section id="gallery-panel" class="panel" aria-labelledby="galleryHeading">
+    <h2 id="galleryHeading">My Gallery</h2>
+    <p class="panel-note">Your pictures stay hidden on the front. Inside the gallery are 4 sections: Personal, AI, Screenshot Pictures, Work &amp; Ads. Open the gallery or search to see your pictures.</p>
+
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="Search my pictures..." aria-label="Search my pictures" autocomplete="off">
+    </div>
+
+    <div class="storage" aria-live="polite">
+      <div class="storage-bar"><div id="storageFill"></div></div>
+      <p id="storageText">Storage: checking...</p>
+    </div>
+
+    <button id="galleryToggle" class="gallery-card" type="button" aria-expanded="false" aria-controls="galleryBody">
+      <span class="gallery-icon" aria-hidden="true">
+        <img id="galleryCover" class="gallery-cover" alt="" hidden>
+        <svg id="galleryCoverIcon" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+      </span>
+      <span class="gallery-card-text">
+        <strong>IUH Pictures Gallery</strong>
+        <small id="galleryMeta">0 pictures · 0 KB</small>
+      </span>
+      <span class="chevron" aria-hidden="true">›</span>
+    </button>
+
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <div class="settings-row">
+      <button id="changePasswordToggle" class="btn btn-small btn-outline" type="button" aria-expanded="false" aria-controls="changePasswordPanel">Change Password</button>
+    </div>
+    <div id="changePasswordPanel" class="settings-panel" hidden>
+      <h3>Change Password</h3>
+      <form id="changePasswordForm" autocomplete="off">
+        <label for="currentPassword">Current password</label>
+        <input id="currentPassword" type="password" autocomplete="current-password" required placeholder="Current password">
+        <label for="newPassword">New password</label>
+        <input id="newPassword" type="password" autocomplete="new-password" required minlength="4" placeholder="New password">
+        <label for="newPasswordConfirm">Confirm new password</label>
+        <input id="newPasswordConfirm" type="password" autocomplete="new-password" required minlength="4" placeholder="New password dobara likhein">
+        <p id="changePasswordError" class="lock-error" role="alert" aria-live="polite"></p>
+        <button class="btn btn-gold" type="submit">Save New Password</button>
+      </form>
+    </div>
+
+    <div id="galleryBody" class="gallery-body" hidden>
+      <p class="sections-hint">Choose a section — each section has its own Import button.</p>
+      <div id="sections"></div>
+      <p id="noMatch" class="empty" hidden>No matching pictures found in any section.</p>
+    </div>
+    <input id="fileInput" type="file" accept="image/*" multiple hidden>
+  </section>
+
+  <section class="panel note-panel">
+    <h2>Private by design</h2>
+    <p>Your pictures are saved only inside this browser/app on <strong>this device</strong>. They are never uploaded to a server, so nobody else can see them — every user has their own separate gallery on their own mobile.</p>
+    <p>Gallery password lock sirf isi device par gallery band karta hai. Password bhool jayen to reset nahi hoga, is liye password yaad rakhein.</p>
+    <p class="warn">Please keep a backup of your important pictures. If browser/app data is cleared, the gallery on this device will be cleared too.</p>
+  </section>
+
+  <section id="owner" class="panel owner">
+    <h2>Owner</h2>
+    <p><strong>Islam Ul Haq</strong> — Founder, IUH Studio. AI content creator making AI video ads, UGC and cinematic storytelling ads, and premium tools like PicMilao, IUH MP3 Grabber and IUH Pictures.</p>
+  </section>
+</main>
+
+<footer>
+  <img src="logo.svg" alt="" width="40" height="40">
+  <p class="footer-brand">IUH <em>Pictures</em></p>
+  <p class="footer-by">by IUH Studio</p>
+  <nav class="footer-links" aria-label="Our websites">
+    <a href="https://iuh-marketing.netlify.app" target="_blank" rel="noopener">IUH Marketing</a>
+    <a href="https://iuhtravel.github.io" target="_blank" rel="noopener">IUH Travel</a>
+    <a href="https://iuhtravel.github.io/picmilao/" target="_blank" rel="noopener">PicMilao</a>
+    <a href="https://iuh-mp3-grabber.dockhosting.cloud/" target="_blank" rel="noopener">IUH MP3 Grabber</a>
+  </nav>
+  <p class="copyright">IUH Pictures by IUH Studio © 2026 IUH Studio. All Rights Reserved.</p>
+</footer>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-label="Picture preview">
+  <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close preview">×</button>
+  <img id="lightboxImg" alt="Picture preview">
+  <p id="lightboxName"></p>
+</div>
+
+<script src="app.js?v=3"></script>
+</body>
+</html>
